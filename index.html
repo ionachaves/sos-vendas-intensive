@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0a2a">
+<title>Script de Vendas · Intensive · MedReview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #0f0a2a;
+    --bg-2: #1a1240;
+    --card: #221a4d;
+    --card-2: #2b2258;
+    --card-hover: #322668;
+    --ink: #ffffff;
+    --ink-2: #b8a8e0;
+    --ink-3: #8878b0;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.15);
+    --gold: #f5b842;
+    --gold-2: #ffc960;
+    --gold-soft: rgba(245, 184, 66, 0.14);
+    --gold-ink: #f5b842;
+    --lavender: #a58ce8;
+    --lavender-soft: rgba(165, 140, 232, 0.15);
+    --path-a: #ff8875;
+    --path-a-soft: rgba(255, 136, 117, 0.15);
+    --path-b: #6be89a;
+    --path-b-soft: rgba(107, 232, 154, 0.15);
+    --path-c: #d97fe3;
+    --path-c-soft: rgba(217, 127, 227, 0.15);
+    --ok: #6be89a;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%),
+      linear-gradient(45deg, rgba(255,255,255,0.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.018) 75%);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    background-attachment: fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 120px;
+    padding-top: calc(20px + var(--sat));
+    padding-bottom: calc(120px + var(--sab));
+  }
+  .app {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .brand {
+    text-align: center;
+    padding: 4px 0;
+  }
+  .brand-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(245,184,66,0.5);
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .lead {
+    color: var(--ink-2);
+    font-size: 14.5px;
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .lead strong { color: var(--gold); font-weight: 700; }
+  .step-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  .step-tag.path-a { color: var(--path-a); }
+  .step-tag.path-b { color: var(--path-b); }
+  .step-tag.path-c { color: var(--path-c); }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    color: var(--ink-2);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  label:first-of-type { margin-top: 0; }
+  .hint {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 400;
+    margin-top: 4px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  input[type="text"], input[type="url"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg-2);
+    color: var(--ink);
+    transition: all .15s;
+    min-height: 50px;
+  }
+  input[type="text"]::placeholder, input[type="url"]::placeholder {
+    color: var(--ink-3);
+  }
+  input[type="text"]:focus, input[type="url"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(245,184,66,0.05);
+  }
+  .radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .radio-option { position: relative; }
+  .radio-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .radio-option label {
+    display: block;
+    padding: 13px 12px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--bg-2);
+    color: var(--ink-2);
+    transition: all .15s;
+    letter-spacing: 0.3px;
+    text-transform: none;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .radio-option input:checked + label {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .15s;
+    min-height: 52px;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #2a1a00;
+    box-shadow: 0 4px 16px rgba(245,184,66,0.35);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(245,184,66,0.35);
+  }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--card-2);
+    color: var(--ink);
+    border: 1.5px solid var(--line-strong);
+  }
+  .btn-secondary:active {
+    background: var(--card-hover);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-2);
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .btn-ghost:active { color: var(--ink); }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin-top: 24px;
+    gap: 10px;
+  }
+  .nav .btn-primary { flex: 1; }
+  .nav .btn-ghost { flex-shrink: 0; }
+
+  /* Sticky bottom nav for mobile */
+  .sticky-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(15,10,42,0) 0%, var(--bg) 40%);
+    padding: 24px 16px calc(16px + var(--sab));
+    z-index: 50;
+    display: none;
+  }
+  .sticky-nav-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .sticky-nav .btn-primary { flex: 1; }
+
+  .msg-bubble {
+    background: var(--bg-2);
+    border: 1.5px solid var(--line-strong);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    margin-top: 8px;
+    white-space: pre-wrap;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .copy-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #2a1a00;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+    min-height: 52px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 16px rgba(245,184,66,0.3);
+  }
+  .copy-btn:active { transform: translateY(1px); }
+  .copy-btn.copied {
+    background: var(--ok);
+    color: #0a2a15;
+    box-shadow: 0 4px 16px rgba(107,232,154,0.3);
+  }
+  .note {
+    background: var(--gold-soft);
+    border: 1px solid rgba(245,184,66,0.25);
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .note strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--gold);
+    font-weight: 800;
+  }
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .choice-btn {
+    text-align: left;
+    padding: 18px 18px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--bg-2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+    display: block;
+    width: 100%;
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .choice-btn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+  .choice-btn.a::before { background: var(--path-a); }
+  .choice-btn.b::before { background: var(--path-b); }
+  .choice-btn.c::before { background: var(--path-c); }
+  .choice-btn:active {
+    background: var(--card-hover);
+    transform: translateY(0);
+  }
+  .choice-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .choice-btn.a .choice-label { color: var(--path-a); }
+  .choice-btn.b .choice-label { color: var(--path-b); }
+  .choice-btn.c .choice-label { color: var(--path-c); }
+  .choice-quote {
+    font-size: 15px;
+    color: var(--ink);
+    font-style: italic;
+    margin-bottom: 4px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .choice-desc {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-style: normal;
+    line-height: 1.45;
+  }
+  .rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    counter-reset: rule;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rules-list li {
+    counter-increment: rule;
+    padding: 16px 16px 16px 52px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    position: relative;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rules-list li::before {
+    content: counter(rule);
+    position: absolute;
+    left: 16px;
+    top: 15px;
+    width: 26px;
+    height: 26px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 26px;
+    border: 1px solid rgba(245,184,66,0.3);
+  }
+  .tip-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tip-list li {
+    padding: 14px 0 14px 28px;
+    position: relative;
+    font-size: 14.5px;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .tip-list li:last-child { border-bottom: none; }
+  .tip-list li strong { color: var(--gold); font-weight: 700; }
+  .tip-list li::before {
+    content: "→";
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .success-icon, .fail-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 18px;
+    border: 1.5px solid;
+  }
+  .success-icon {
+    background: rgba(107,232,154,0.12);
+    border-color: rgba(107,232,154,0.35);
+  }
+  .fail-icon {
+    background: var(--lavender-soft);
+    border-color: rgba(165,140,232,0.35);
+  }
+  .toast {
+    position: fixed;
+    bottom: calc(90px + var(--sab));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ok);
+    color: #0a2a15;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    opacity: 0;
+    transition: all .3s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+    z-index: 100;
+    letter-spacing: 0.3px;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  .contact-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin-bottom: 18px;
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.3px;
+    flex-wrap: wrap;
+  }
+  .contact-header strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .contact-header .sep {
+    color: var(--line-strong);
+    margin: 0 2px;
+  }
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  #residenciaBox {
+    animation: fadeIn .25s ease;
+  }
+  .hero {
+    padding: 12px 0 20px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(245,184,66,0.3);
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #fff 0%, #d4c4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  @media (max-width: 520px) {
+    .hero-title { font-size: 34px; }
+    .hero-sub { font-size: 14.5px; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MOBILE OPTIMIZATIONS */
+  @media (max-width: 520px) {
+    body {
+      padding: 16px 12px 100px;
+      padding-top: calc(12px + var(--sat));
+      padding-bottom: calc(100px + var(--sab));
+    }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 20px; letter-spacing: -0.2px; }
+    h2 { font-size: 15px; }
+    .lead { font-size: 14px; margin-bottom: 18px; }
+    .brand-title { font-size: 9px; }
+    .msg-bubble { font-size: 15px; padding: 14px 16px; }
+    .rules-list li { font-size: 14px; padding: 14px 14px 14px 48px; }
+    .choice-btn { padding: 16px 16px; }
+    .btn { min-height: 50px; font-size: 14.5px; }
+    .copy-btn { min-height: 50px; font-size: 14px; }
+    input[type="text"], input[type="url"] { min-height: 48px; font-size: 15.5px; }
+    .radio-option label { min-height: 48px; font-size: 13.5px; }
+  }
+
+  /* Hover states only on non-touch */
+  @media (hover: hover) {
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-secondary:hover { background: var(--card-hover); }
+    .btn-ghost:hover { color: var(--ink); }
+    .copy-btn:hover { filter: brightness(1.05); }
+    .choice-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="brand">
+    <div class="brand-title">MedReview · Intensive</div>
+    <div class="brand-sub">Script de vendas</div>
+  </div>
+
+  <div class="progress" id="progress" style="display:none;">
+    <span id="progress-label"></span>
+    <div class="progress-bar"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="card" id="screen"></div>
+
+  <div class="footer-note">SOS Embaixador · Ago 2026</div>
+</div>
+
+<div class="toast" id="toast">Copiado ✓</div>
+
+<script>
+// ------------------ STATE ------------------
+const state = {
+  step: 'welcome',
+  form: {
+    ambName: '',
+    ambGender: 'F',
+    contactName: '',
+    contactGender: 'F',
+    goal: 'enamed',
+    residenciaName: '',
+    coupon: '',
+    link: ''
+  }
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem('scriptVendas_form') || 'null');
+  if (saved) Object.assign(state.form, saved);
+} catch(e) {}
+
+function saveForm() {
+  localStorage.setItem('scriptVendas_form', JSON.stringify(state.form));
+}
+
+// ------------------ HELPERS ------------------
+function goalText() {
+  return state.form.goal === 'enamed'
+    ? 'o Enamed'
+    : `a prova ${state.form.residenciaName ? 'da ' + state.form.residenciaName : 'de residência'}`;
+}
+function embaixadorWord() {
+  return state.form.ambGender === 'M' ? 'embaixador' : 'embaixadora';
+}
+function preparadoWord() {
+  return state.form.contactGender === 'M' ? 'preparado' : 'preparada';
+}
+function firstName(full) {
+  return (full || '').trim().split(/\s+/)[0] || '';
+}
+
+// ------------------ MESSAGES ------------------
+function msgOpening() {
+  const nome = firstName(state.form.contactName).toLowerCase();
+  return `oi, ${nome}! tudo bem?
+lembrei de você agora. como tão os estudos pra ${goalText()}?
+tá se sentindo ${preparadoWord()} ou tá naquela fase de achar que não sabe nada?`;
+}
+function msgA1() {
+  return `ah, entendo demais. eu tava exatamente assim até uns tempos atrás
+
+o que me virou a chave foi parar de tentar cobrir tudo e focar no que mais cai. tô estudando pelo Intensive da MedReview, é um material de reta final montado só em cima do que cai na prova
+
+e é bem direto, nada de aula de 2h pra explicar uma coisa que cai em uma questão`;
+}
+function msgA2() {
+  return `é revisão condensada + questão comentada. você estuda o tema e já testa na hora, então não tem aquela sensação de "li e não fixei"
+
+e a MedReview já aprovou mais de mil alunos em um ano no Enamed e em várias prova de residência com esse método, então não é material improvisado de última hora`;
+}
+function msgB1() {
+  return `boa, isso é raro kkkk
+
+te falo porque tô usando um material que combinaria com quem está com o estudo em dia: o Intensive da MedReview. é reta final pura, foco no que mais cai
+
+pra você não serviria como estudo principal, serviria como conferência. você passa e vê se tem algum buraco que a rotina normal deixou passar`;
+}
+function msgB2() {
+  return `e é rápido de bater, então dá pra encaixar sem atrapalhar o teu cronograma`;
+}
+function msgC1() {
+  return `imaginei kkk é osso conciliar
+
+por isso que tô com o Intensive da MedReview aqui. é material de reta final enxuto, feito pra quem tem pouco tempo e precisa acertar onde investe ele
+
+em vez de você abrir o Guyton pra revisar um tema que cai em uma questão, você vai direto no que a prova cobra`;
+}
+function msgClosing() {
+  const cupom = state.form.coupon || '[SEU CUPOM]';
+  const link = state.form.link || '[SEU LINK]';
+  const base = `o acesso completo sai por 97 reais, que pra um material de reta final é bem em conta
+
+eu tenho um cupom de ${embaixadorWord()} que ainda tira 10% disso, fica uns 87
+
+cupom: ${cupom}
+link: ${link}
+
+aplica na hora do pagamento que já desconta`;
+  const tail = state.form.goal === 'enamed'
+    ? `\n\na prova é 13/09, então se você começar essa semana ainda dá tempo de passar o material inteiro antes. daqui duas semanas já vira corrida`
+    : `\n\ne o Intensive é de temporada, as vendas fecham na virada de agosto pra setembro. depois disso não tenho nem como te passar o cupom`;
+  return base + tail;
+}
+function msgUrgency() {
+  return state.form.goal === 'enamed'
+    ? `tranquilo! só pensa numa coisa: em setembro você vai querer estar revisando o que já viu, não começando material novo. o 13/09 chega rápido`
+    : `tranquilo! só te falo que as vendas do Intensive fecham no fim de agosto e não reabrem tão cedo. se deixar pra ver depois, o link já não vai estar de pé`;
+}
+
+// ------------------ NAV ------------------
+const history = [];
+function go(step) {
+  if (state.step !== step) history.push(state.step);
+  state.step = step;
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function back() {
+  if (history.length === 0) return;
+  state.step = history.pop();
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ------------------ SCREENS ------------------
+function screenWelcome() {
+  return `
+    <div class="hero">
+      <span class="hero-badge">MedReview · Intensive</span>
+      <h1 class="hero-title">SOS Vendas<br>Intensive</h1>
+      <p class="hero-sub">Uma página para te ajudar a vender.</p>
+    </div>
+    <div class="cta-block">
+      <button class="btn btn-primary" onclick="go('rules')">Começar →</button>
+    </div>
+  `;
+}
+
+function screenRules() {
+  return `
+    <span class="step-tag">Antes de começar</span>
+    <h1>4 regras da abordagem</h1>
+    <p class="lead">Ancora essas 4 regras — são a diferença entre venda feita e relação queimada.</p>
+    <ol class="rules-list">
+      <li>Tenha interesse genuíno pela pessoa.</li>
+      <li>Uma mensagem por vez. Fale, espere resposta, continue.</li>
+      <li>Nunca cole o mesmo texto pras 5 pessoas. Cada uma faz uma prova diferente e está numa fase diferente.</li>
+      <li>Se disser que não quer, encerre bem. Um "tranquilo, qualquer coisa me chama" mantém a porta aberta pro próximo ciclo.</li>
+    </ol>
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+      <button class="btn btn-primary" onclick="go('setup')">Entendi, seguir →</button>
+    </div>
+  `;
+}
+
+function screenSetup() {
+  const f = state.form;
+  return `
+    <span class="step-tag">Ponto 2 · Suas infos</span>
+    <h1>Preencha os dados</h1>
+    <p class="lead">A gente vai personalizar o script pra esse contato específico. Leva 30 segundos.</p>
+
+    <label>Seu nome
+      <div class="hint">Só o primeiro nome já basta.</div>
+    </label>
+    <input type="text" id="ambName" value="${f.ambName}" placeholder="ex: Ana" autocomplete="off">
+
+    <label>Você é</label>
+    <div class="radio-group">
+      <div class="radio-option">
+        <input type="radio" name="ambG" id="ambGF" value="F" ${f.ambGender==='F'?'checked':''}>
+        <label for="ambGF">Embaixadora</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="ambG" id="ambGM" value="M" ${f.ambGender==='M'?'checked':''}>
+        <label for="ambGM">Embaixador</label>
+      </div>
+    </div>
+
+    <label style="margin-top:22px;">Nome do contato
+      <div class="hint">Pessoa pra quem você vai vender.</div>
+    </label>
+    <input type="text" id="contactName" value="${f.contactName}" placeholder="ex: Marina" autocomplete="off">
+
+    <label>Gênero do contato</label>
+    <div class="radio-group">
+      <div class="radio-option">
+        <input type="radio" name="ctG" id="ctGF" value="F" ${f.contactGender==='F'?'checked':''}>
+        <label for="ctGF">Feminino</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="ctG" id="ctGM" value="M" ${f.contactGender==='M'?'checked':''}>
+        <label for="ctGM">Masculino</label>
+      </div>
+    </div>
+
+    <label style="margin-top:22px;">Prova que ${firstName(f.contactName) || 'ela'} vai fazer</label>
+    <div class="radio-group">
+      <div class="radio-option">
+        <input type="radio" name="goal" id="goalE" value="enamed" ${f.goal==='enamed'?'checked':''} onchange="toggleResidencia(false)">
+        <label for="goalE">Enamed</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="goal" id="goalR" value="residencia" ${f.goal==='residencia'?'checked':''} onchange="toggleResidencia(true)">
+        <label for="goalR">Residência</label>
+      </div>
+    </div>
+    <div id="residenciaBox" style="${f.goal==='residencia'?'':'display:none;'} margin-top:10px;">
+      <input type="text" id="residenciaName" value="${f.residenciaName}" placeholder="Qual? ex: USP, Unicamp, HCFMUSP" autocomplete="off">
+    </div>
+
+    <label style="margin-top:22px;">Seu cupom
+      <div class="hint">Cupom pessoal que dá o desconto de 10%.</div>
+    </label>
+    <input type="text" id="coupon" value="${f.coupon}" placeholder="ex: ANA10" autocomplete="off">
+
+    <label>Seu link de vendas</label>
+    <input type="url" id="link" value="${f.link}" placeholder="ex: intensive.medreview.com.br/ana" autocomplete="off">
+
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+      <button class="btn btn-primary" onclick="submitSetup()">Próxima →</button>
+    </div>
+  `;
+}
+
+function submitSetup() {
+  const f = state.form;
+  f.ambName = document.getElementById('ambName').value.trim();
+  f.ambGender = document.querySelector('input[name=ambG]:checked').value;
+  f.contactName = document.getElementById('contactName').value.trim();
+  f.contactGender = document.querySelector('input[name=ctG]:checked').value;
+  f.goal = document.querySelector('input[name=goal]:checked').value;
+  f.residenciaName = document.getElementById('residenciaName').value.trim();
+  f.coupon = document.getElementById('coupon').value.trim();
+  f.link = document.getElementById('link').value.trim();
+
+  if (!f.contactName) { alert('Preenche o nome do contato pra gente conseguir personalizar 🙂'); return; }
+  if (f.goal === 'residencia' && !f.residenciaName) { alert('Qual prova de residência? Preenche pra deixar a abertura mais natural.'); return; }
+
+  saveForm();
+  go('opening');
+}
+
+function toggleResidencia(show) {
+  document.getElementById('residenciaBox').style.display = show ? '' : 'none';
+}
+
+function contactHeader() {
+  const ct = firstName(state.form.contactName);
+  const goal = state.form.goal === 'enamed' ? 'Enamed' : `Residência${state.form.residenciaName?' · '+state.form.residenciaName:''}`;
+  return `<div class="contact-header">Falando com <strong>${ct}</strong><span class="sep">·</span>${goal}</div>`;
+}
+
+function messageScreen({ tag, tagClass, title, lead, message, note, next, nextLabel = 'Próxima →' }) {
+  return `
+    ${contactHeader()}
+    <span class="step-tag ${tagClass||''}">${tag}</span>
+    <h1>${title}</h1>
+    ${lead ? `<p class="lead">${lead}</p>` : ''}
+    <div class="msg-bubble" id="msg">${escapeHtml(message)}</div>
+    <button class="copy-btn" onclick="copyMsg(this)">📋 Copiar mensagem</button>
+    ${note ? `<div class="note"><strong>Nota</strong>${note}</div>` : ''}
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+      <button class="btn btn-primary" onclick="${next}">${nextLabel}</button>
+    </div>
+  `;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function copyMsg(btn) {
+  const text = document.getElementById('msg').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = '✓ Copiado — cola no WhatsApp/DM';
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(() => {
+      btn.innerHTML = '📋 Copiar mensagem';
+      btn.classList.remove('copied');
+    }, 2500);
+  }).catch(() => {
+    // Fallback for older browsers
+    const range = document.createRange();
+    range.selectNode(document.getElementById('msg'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    btn.innerHTML = '✓ Copiado';
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(() => {
+      btn.innerHTML = '📋 Copiar mensagem';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function screenOpening() {
+  return messageScreen({
+    tag: 'Ponto 3 · Abertura',
+    title: 'Manda a abertura',
+    lead: 'Igual pros 3 caminhos. Mande, <strong>espere a resposta</strong> e volte aqui.',
+    message: msgOpening(),
+    note: 'A resposta dela é o que define qual caminho seguir.',
+    next: "go('profile')",
+    nextLabel: 'Ela respondeu →'
+  });
+}
+
+function screenProfile() {
+  const ct = firstName(state.form.contactName);
+  return `
+    ${contactHeader()}
+    <span class="step-tag">Ponto 4 · Identificar perfil</span>
+    <h1>Como ${ct||'ela'} respondeu?</h1>
+    <p class="lead">Escolha a resposta que mais se aproxima do que ela disse. Cada perfil pede uma abordagem diferente.</p>
+    <div class="choice-list">
+      <button class="choice-btn a" onclick="go('A1')">
+        <span class="choice-label">Caminho A</span>
+        <div class="choice-quote">"tô mal, tô atrasada, não sei nada"</div>
+        <div class="choice-desc">Sente que tá coberta de matéria e sem chão. É o mais comum.</div>
+      </button>
+      <button class="choice-btn b" onclick="go('B1')">
+        <span class="choice-label">Caminho B</span>
+        <div class="choice-quote">"tô tranquila, estudando direitinho"</div>
+        <div class="choice-desc">Confiante e em dia. Não desmonte — proponha checagem.</div>
+      </button>
+      <button class="choice-btn c" onclick="go('C1')">
+        <span class="choice-label">Caminho C</span>
+        <div class="choice-quote">"sem tempo / na correria do internato"</div>
+        <div class="choice-desc">Sabe o que estudar, só não tem quando. Problema é tempo.</div>
+      </button>
+    </div>
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+    </div>
+  `;
+}
+
+// -------- Caminho A --------
+function screenA1() {
+  return messageScreen({
+    tag: 'Caminho A · Resposta 1',
+    tagClass: 'path-a',
+    title: 'Acolhe e apresenta o material',
+    lead: 'Ela desabafou. Reconheça e conte como você virou a chave.',
+    message: msgA1(),
+    note: 'Espera a resposta. Se ela disser "hmm, como assim?" ou "é bom?" → próxima. Se só respondeu "ah legal" → pergunta antes: "quer que eu te mande o link?"',
+    next: "go('A2')",
+    nextLabel: 'Ela pediu mais info →'
+  });
+}
+function screenA2() {
+  return messageScreen({
+    tag: 'Caminho A · Resposta 2',
+    tagClass: 'path-a',
+    title: 'Aprofunda a explicação',
+    lead: 'Só mande se ela pediu mais info. Aqui você mostra o método e a prova social.',
+    message: msgA2(),
+    next: "go('close')",
+    nextLabel: 'Ela demonstrou interesse →'
+  });
+}
+
+// -------- Caminho B --------
+function screenB1() {
+  return messageScreen({
+    tag: 'Caminho B · Resposta 1',
+    tagClass: 'path-b',
+    title: 'Valida e propõe conferência',
+    lead: 'Ela tá confiante. Não desmonte — reposicione o material como uma checagem.',
+    message: msgB1(),
+    note: 'Se engatar ("interessante", "como funciona?") → próxima. Se travar → não força.',
+    next: "go('B2')",
+    nextLabel: 'Ela engatou →'
+  });
+}
+function screenB2() {
+  return messageScreen({
+    tag: 'Caminho B · Resposta 2',
+    tagClass: 'path-b',
+    title: 'Reforça que é rápido',
+    lead: 'Complemento curto: cabe no cronograma que ela já tem.',
+    message: msgB2(),
+    next: "go('close')",
+    nextLabel: 'Ela demonstrou interesse →'
+  });
+}
+
+// -------- Caminho C --------
+function screenC1() {
+  return messageScreen({
+    tag: 'Caminho C · Resposta única',
+    tagClass: 'path-c',
+    title: 'Reconhece e vende eficiência',
+    lead: 'O problema dela é tempo. O material é a solução: enxuto, foco no que cai.',
+    message: msgC1(),
+    next: "go('close')",
+    nextLabel: 'Ela demonstrou interesse →'
+  });
+}
+
+// -------- Fechamento --------
+function screenClose() {
+  return messageScreen({
+    tag: 'Fechamento · Cupom + link',
+    title: 'Manda o fechamento',
+    lead: 'Só entra aqui se ela demonstrou interesse. Se só respondeu "legal", pergunta antes: "quer que eu te mande o link pra dar uma olhada?"',
+    message: msgClosing(),
+    note: 'Se hesitar no preço ou disser "vou ver depois" → variante de urgência (opcional).',
+    next: "go('urgencyChoice')",
+    nextLabel: 'Enviado, seguir →'
+  });
+}
+
+function screenUrgencyChoice() {
+  return `
+    ${contactHeader()}
+    <span class="step-tag">Encerramento</span>
+    <h1>Precisa da variante de urgência?</h1>
+    <p class="lead">Só use se ela hesitou no preço ou disse "vou ver depois". Se já topou ou não respondeu, pula direto.</p>
+    <div class="cta-block">
+      <button class="btn btn-secondary" onclick="go('urgency')">Sim, ela hesitou →</button>
+      <button class="btn btn-primary" onclick="go('outcome')">Não precisa, seguir →</button>
+    </div>
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+    </div>
+  `;
+}
+
+function screenUrgency() {
+  return messageScreen({
+    tag: 'Variante de urgência',
+    title: 'Uma frase só, sem pressão',
+    lead: 'Escolhida pela prova dela. Manda e para. Se ela sumir, tá tudo bem.',
+    message: msgUrgency(),
+    next: "go('outcome')",
+    nextLabel: 'Finalizar →'
+  });
+}
+
+// -------- Outcome --------
+function screenOutcome() {
+  const ct = firstName(state.form.contactName) || 'a pessoa';
+  return `
+    ${contactHeader()}
+    <span class="step-tag">Resultado</span>
+    <h1>${ct} fechou a venda?</h1>
+    <p class="lead">A gente registra pra te dar a dica certa pro próximo passo.</p>
+    <div class="cta-block">
+      <button class="btn btn-primary" onclick="go('tipYes')">🎉 Sim, ela comprou!</button>
+      <button class="btn btn-secondary" onclick="go('tipNo')">Ainda não / não respondeu</button>
+    </div>
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="back()">← Voltar</button>
+    </div>
+  `;
+}
+
+function screenTipYes() {
+  const ct = firstName(state.form.contactName) || 'ela';
+  const amb = firstName(state.form.ambName);
+  return `
+    <div class="success-icon">🎉</div>
+    <span class="step-tag">Venda fechada</span>
+    <h1>Parabéns${amb?', '+amb:''}!</h1>
+    <p class="lead">Venda fechada com <strong>${ct}</strong>. Agora vem a parte que a maioria dos embaixadores esquece.</p>
+
+    <h2>A dica que faz diferença</h2>
+    <ul class="tip-list">
+      <li><strong>Continue acompanhando ${ct}</strong>, mesmo depois de ela comprar o Intensive.</li>
+      <li>Se ela gostar, tem grande chance de virar compradora do <strong>Extensive</strong> depois.</li>
+      <li>Pra atribuição da venda ficar com você, ela precisa usar o <strong>seu cupom</strong> de novo. Sem cupom, sem comissão.</li>
+      <li>Manda mensagem daqui a uns dias perguntando como tá indo o material. Interesse genuíno = próxima venda.</li>
+    </ul>
+
+    <div class="cta-block">
+      <button class="btn btn-primary" onclick="restart()">Preparar próxima abordagem →</button>
+      <button class="btn btn-ghost" onclick="go('welcome')">Voltar ao início</button>
+    </div>
+  `;
+}
+
+function screenTipNo() {
+  const ct = firstName(state.form.contactName) || 'ela';
+  const ctCap = ct.charAt(0).toUpperCase() + ct.slice(1);
+  return `
+    <div class="fail-icon">⏳</div>
+    <span class="step-tag">Sem venda por enquanto</span>
+    <h1>Tudo bem — respire</h1>
+    <p class="lead">Não é fim de mundo. Nem todo contato fecha na hora. Segue o protocolo:</p>
+
+    <ul class="tip-list">
+      <li><strong>Aguarde até 2 dias</strong> pra ela responder. Se não vier resposta, considera aquele contato frio.</li>
+      <li><strong>Não force a barra.</strong> Insistir queima a relação e o seu nome — e queima também o próximo ciclo.</li>
+      <li><strong>Se coloque à disposição</strong> pra ajudar ou tirar dúvidas. Um "qualquer coisa me chama" mantém a porta aberta.</li>
+      <li>${ctCap} pode não ser cliente <em>agora</em> — mas pode ser no próximo ciclo. A relação vale mais que a venda de hoje.</li>
+    </ul>
+
+    <div class="cta-block">
+      <button class="btn btn-primary" onclick="restart()">Preparar próxima abordagem →</button>
+      <button class="btn btn-ghost" onclick="go('welcome')">Voltar ao início</button>
+    </div>
+  `;
+}
+
+function restart() {
+  state.form.contactName = '';
+  state.form.residenciaName = '';
+  saveForm();
+  history.length = 0;
+  state.step = 'setup';
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ------------------ ROUTER + PROGRESS ------------------
+const stepMap = {
+  welcome: { render: screenWelcome, progress: null },
+  rules:   { render: screenRules,   progress: {label: 'Regras', pct: 8} },
+  setup:   { render: screenSetup,   progress: {label: 'Preparação', pct: 15} },
+  opening: { render: screenOpening, progress: {label: 'Abertura', pct: 30} },
+  profile: { render: screenProfile, progress: {label: 'Perfil', pct: 45} },
+  A1:      { render: screenA1,      progress: {label: 'Caminho A · 1/2', pct: 60} },
+  A2:      { render: screenA2,      progress: {label: 'Caminho A · 2/2', pct: 70} },
+  B1:      { render: screenB1,      progress: {label: 'Caminho B · 1/2', pct: 60} },
+  B2:      { render: screenB2,      progress: {label: 'Caminho B · 2/2', pct: 70} },
+  C1:      { render: screenC1,      progress: {label: 'Caminho C', pct: 65} },
+  close:   { render: screenClose,   progress: {label: 'Fechamento', pct: 82} },
+  urgencyChoice: { render: screenUrgencyChoice, progress: {label: 'Encerramento', pct: 90} },
+  urgency: { render: screenUrgency, progress: {label: 'Urgência', pct: 92} },
+  outcome: { render: screenOutcome, progress: {label: 'Resultado', pct: 98} },
+  tipYes:  { render: screenTipYes,  progress: {label: 'Feito ✓', pct: 100} },
+  tipNo:   { render: screenTipNo,   progress: {label: 'Feito ✓', pct: 100} }
+};
+
+function render() {
+  const def = stepMap[state.step];
+  const screen = document.getElementById('screen');
+  screen.innerHTML = def.render();
+
+  const brand = document.querySelector('.brand');
+  brand.style.display = state.step === 'welcome' ? 'none' : '';
+
+  const progress = document.getElementById('progress');
+  if (def.progress) {
+    progress.style.display = '';
+    document.getElementById('progress-label').textContent = def.progress.label;
+    document.getElementById('progress-fill').style.width = def.progress.pct + '%';
+  } else {
+    progress.style.display = 'none';
+  }
+}
+
+render();
+</script>
+</body>
+</html>
